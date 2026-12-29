@@ -1,6 +1,6 @@
 # Pratyush Sahu — Portfolio
 
-React + TypeScript portfolio deployed to https://ppsahu.github.io/ with GitHub Actions.
+SvelteKit + TypeScript portfolio deployed to https://ppsahu.github.io/ with GitHub Actions.
 
 ## Development
 
@@ -9,9 +9,18 @@ Requires Node.js 22.12+.
 ```sh
 npm ci
 npm run dev
+npm run check
 npm run build
+npm run preview
 ```
 
-Project and experience content lives in `src/data.ts`. UI components and interaction state live in `src/main.tsx`; responsive themes and motion are in `src/style.css`. The four themes persist locally. Project details use native modal dialogs, including keyboard navigation and focus restoration. Motion can be paused and respects reduced-motion preferences.
+The static adapter prerenders the portfolio to `dist/`, including readable HTML before client JavaScript loads. GitHub Actions checks and builds pull requests; pushes to `main` publish the production output.
 
-Pushes to `main` type-check, build, and deploy to GitHub Pages automatically. The resume is in `public/resume.pdf`.
+- `src/routes/+page.svelte`: portfolio sections and interactive state.
+- `src/lib/Art.svelte`: project illustrations.
+- `src/lib/scrollReveal.ts`: accessible, one-time scroll reveals.
+- `src/data.ts`: typed project, experience, and skills content.
+- `src/style.css`: responsive layout, typography, and four themes.
+- `public/`: resume, favicon, and university logos.
+
+Themes persist locally. Native dialogs provide keyboard dismissal and focus handling. Motion can be paused and respects reduced-motion preferences. Scroll progress updates are coalesced per animation frame.
