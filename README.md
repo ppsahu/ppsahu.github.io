@@ -11,6 +11,7 @@ npm ci
 npm run dev
 npm run check
 npm run build
+npm test
 npm run preview
 ```
 
@@ -24,3 +25,5 @@ The static adapter prerenders the portfolio to `dist/`, including readable HTML 
 - `public/`: resume, favicon, and university logos.
 
 Themes persist locally. Native dialogs provide keyboard dismissal and focus handling. Motion can be paused and respects reduced-motion preferences. Scroll progress updates are coalesced per animation frame.
+
+The interactive system atlas explains five backend responsibilities. The engineering lab traces four project-inspired scenarios with happy paths, guardrails, and inspectable example contracts. These are local, scripted illustrations, not live backend integrations. Timers reset when scenarios change and are cleaned up on teardown; paused or reduced motion completes the trace immediately.

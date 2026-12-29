@@ -5,7 +5,7 @@ import {join} from 'node:path';
 const html=readFileSync('dist/index.html','utf8');
 test('prerendered HTML contains the complete portfolio before JavaScript',()=>{
  for(const text of ['Complex systems.','AI Research Assistant','Chess Analysis Engine','AI Knowledge Assistant','Care Access Orchestration','Optimum InfoSystem Pvt. Ltd.','SRM University, Chennai','California State University, Fullerton'])assert.ok(html.includes(text),text);
- for(const id of ['work','experience','toolkit','education','contact'])assert.ok(html.includes(`id="${id}"`));
+ for(const id of ['work','experience','toolkit','education','contact','lab'])assert.ok(html.includes(`id="${id}"`));
 });
 test('resume and university logos survive static export unchanged',()=>{
  for(const asset of ['resume.pdf','favicon.svg','universities/csuf.png','universities/srm-chennai.webp'])assert.deepEqual(readFileSync(join('dist',asset)),readFileSync(join('public',asset)));

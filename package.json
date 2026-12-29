@@ -9,7 +9,7 @@
     "build": "npm run check && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "prepare": "svelte-kit sync",
-    "test": "node --test tests/static-output.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.2",
