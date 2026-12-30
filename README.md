@@ -27,3 +27,5 @@ The static adapter prerenders the portfolio to `dist/`, including readable HTML 
 Themes persist locally. Native dialogs provide keyboard dismissal and focus handling. Motion can be paused and respects reduced-motion preferences. Scroll progress updates are coalesced per animation frame.
 
 The interactive system atlas explains five backend responsibilities. The engineering lab traces four project-inspired scenarios with happy paths, guardrails, and inspectable example contracts. These are local, scripted illustrations, not live backend integrations. Timers reset when scenarios change and are cleaned up on teardown; paused or reduced motion completes the trace immediately.
+
+The notebook layout uses a desktop navigation rail and a keyboard-accessible project explorer. Only the selected project illustration is mounted. Project and lab panels use container queries so they adapt to their available space, including the narrower desktop content area beside the rail.

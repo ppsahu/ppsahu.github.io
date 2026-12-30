@@ -4,7 +4,7 @@ import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const html=readFileSync('dist/index.html','utf8');
 test('prerendered HTML contains the complete portfolio before JavaScript',()=>{
- for(const text of ['Complex systems.','AI Research Assistant','Chess Analysis Engine','AI Knowledge Assistant','Care Access Orchestration','Optimum InfoSystem Pvt. Ltd.','SRM University, Chennai','California State University, Fullerton'])assert.ok(html.includes(text),text);
+ for(const text of ['Behind every','AI Research Assistant','Chess Analysis Engine','AI Knowledge Assistant','Care Access Orchestration','Optimum InfoSystem Pvt. Ltd.','SRM University, Chennai','California State University, Fullerton'])assert.ok(html.includes(text),text);
  for(const id of ['work','experience','toolkit','education','contact','lab'])assert.ok(html.includes(`id="${id}"`));
 });
 test('resume and university logos survive static export unchanged',()=>{
