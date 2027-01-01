@@ -4,7 +4,7 @@ import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const html=readFileSync('dist/index.html','utf8');
 test('prerendered HTML contains the complete portfolio before JavaScript',()=>{
- for(const text of ['Behind every','AI Research Assistant','Chess Analysis Engine','AI Knowledge Assistant','Care Access Orchestration','Optimum InfoSystem Pvt. Ltd.','SRM University, Chennai','California State University, Fullerton'])assert.ok(html.includes(text),text);
+ for(const text of ['Systems thinking.','AI Research Assistant','Chess Analysis Engine','AI Knowledge Assistant','Care Access Orchestration','Optimum InfoSystem Pvt. Ltd.','SRM University, Chennai','California State University, Fullerton'])assert.ok(html.includes(text),text);
  for(const id of ['work','experience','toolkit','education','contact','lab'])assert.ok(html.includes(`id="${id}"`));
 });
 test('resume and university logos survive static export unchanged',()=>{
@@ -22,4 +22,14 @@ test('React runtime is removed from production dependencies',()=>{
  const pkg=JSON.parse(readFileSync('package.json','utf8'));
  for(const name of ['react','react-dom','lucide-react'])assert.ok(!pkg.dependencies?.[name]);
  assert.ok(pkg.devDependencies['@sveltejs/kit']);
+});
+test('fonts are hosted locally with valid WOFF2 assets and licenses',()=>{
+ for(const name of ['manrope','space-grotesk']){
+  const font=readFileSync(`dist/fonts/${name}.woff2`);
+  assert.equal(font.subarray(0,4).toString(),'wOF2');
+  assert.match(readFileSync(`dist/fonts/${name}-OFL.txt`,'utf8'),/SIL OPEN FONT LICENSE/i);
+  assert.ok(html.includes(`/fonts/${name}.woff2`));
+ }
+ assert.ok(!html.includes('fonts.googleapis.com'));
+ assert.ok(!html.includes('fontshare.com'));
 });

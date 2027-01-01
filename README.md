@@ -29,3 +29,5 @@ Themes persist locally. Native dialogs provide keyboard dismissal and focus hand
 The interactive system atlas explains five backend responsibilities. The engineering lab traces four project-inspired scenarios with happy paths, guardrails, and inspectable example contracts. These are local, scripted illustrations, not live backend integrations. Timers reset when scenarios change and are cleaned up on teardown; paused or reduced motion completes the trace immediately.
 
 The notebook layout uses a desktop navigation rail and a keyboard-accessible project explorer. Only the selected project illustration is mounted. Project and lab panels use container queries so they adapt to their available space, including the narrower desktop content area beside the rail.
+
+The engineering workspace adds project search, field filters, brief/architecture/decision views, a comparison matrix, and a connected technology map. Space Grotesk and Manrope are served as local variable WOFF2 files (about 49 KB combined) with their licenses in `public/fonts/`; there are no external font stylesheet requests.
